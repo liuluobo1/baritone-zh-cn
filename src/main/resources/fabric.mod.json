@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "baritone-zh-cn",
+  "version": "1.0.0-zh.1+26.3",
+  "name": "Baritone 界面汉化",
+  "description": "Meteor 26.3-60 的 Baritone（男中音）路径管理设置窗口的独立简体中文显示补丁：翻译全部分组、设置名与说明，不修改原模组 JAR，也不改变 Baritone 设置内部键或数值。",
+  "authors": [
+    "Community localization"
+  ],
+  "license": "LGPL-3.0-only",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.baritonezhcn.BaritoneZhCn"
+    ]
+  },
+  "mixins": [
+    "baritone-zh-cn.mixins.json"
+  ],
+  "depends": {
+    "java": ">=25",
+    "minecraft": "~26.3",
+    "fabricloader": ">=0.19.5",
+    "meteor-client": "26.3-60",
+    "baritone-meteor": ">=26.3-SNAPSHOT"
+  }
+}

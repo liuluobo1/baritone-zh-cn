@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "priority": 1300,
+  "package": "dev.baritonezhcn.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "BaritonePathManagerMixin",
+    "BaritoneSettingsMixin",
+    "DefaultSettingsWidgetFactoryMixin",
+    "SettingAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

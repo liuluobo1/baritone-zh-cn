@@ -1,0 +1,145 @@
+{
+  "modId": "baritone-zh-cn",
+  "version": "1.0.0-zh.1+26.3",
+  "jar": "dist/baritone-zh-cn-1.0.0-zh.1+26.3.jar",
+  "generatedAt": "2026-12-27",
+  "translationSource": "localization/baritone/translations.json",
+  "baritone": {
+    "modId": "baritone-meteor",
+    "version": "26.3-SNAPSHOT",
+    "settingsClass": "baritone.api.Settings (from baritone-meteor-26.3.jar)",
+    "declaredSettingsFields": 248,
+    "wrappedByMeteor": 239,
+    "notWrappedByMeteor": 9,
+    "notWrappedFieldNames": [
+      "buildValidSubstitutes",
+      "buildSubstitutes",
+      "buildIgnoreProperties",
+      "buildRepeat",
+      "buildSchematicRotation",
+      "buildSchematicMirror",
+      "logger",
+      "notifier",
+      "toaster"
+    ]
+  },
+  "coverage": {
+    "settingTitles": {
+      "required": 239,
+      "covered": 239,
+      "percent": 100.0,
+      "allDeclaredFieldsCovered": "248/248"
+    },
+    "settingDescriptions": {
+      "originalEnglishDescriptionsInMeteor": 196,
+      "originalEnglishDescriptionsTranslated": 196,
+      "percentOfOriginal": 100.0,
+      "wrappedSettingsWithOriginalDescription": 190,
+      "wrappedSettingsWithoutOriginalDescription": 49,
+      "wrappedSettingsWithSupplementalDescription": 49,
+      "wrappedSettingsWithChineseDescription": 239,
+      "percentOfWrappedWithChineseTooltip": 100.0,
+      "legacyDescriptionEntriesNotInSettings": [
+        "toastTimer"
+      ],
+      "descriptionsForFieldsMeteorDoesNotWrap": [
+        "buildRepeat",
+        "buildSubstitutes",
+        "buildValidSubstitutes",
+        "notifier",
+        "toaster"
+      ]
+    },
+    "groups": {
+      "required": 7,
+      "covered": 7,
+      "percent": 100.0,
+      "labels": {
+        "Checkboxes": "复选框",
+        "Numbers": "小数",
+        "Whole Numbers": "整数",
+        "Strings": "文本",
+        "Colors": "颜色",
+        "Block Lists": "方块列表",
+        "Item Lists": "物品列表"
+      }
+    },
+    "windowTitle": {
+      "source": "BaritonePathManager.getName() -> PathManagerTab name / window title",
+      "text": "男中音（Baritone）"
+    },
+    "summary": {
+      "fieldsWithChineseTitle": "248/248",
+      "wrappedSettingsWithChineseTitle": "239/239",
+      "wrappedSettingsWithChineseDescription": "239/239",
+      "groupsWithChineseLabel": "7/7"
+    }
+  },
+  "sources": {
+    "settingsFields": "baritone.api.Settings declared fields, javap -p on baritone-meteor-26.3.jar",
+    "englishDescriptions": "meteordevelopment.meteorclient.pathing.BaritoneSettings.loadDescriptions() in Meteor 26.3-60",
+    "chineseTitles": "hand-written from field semantics, Meteor/Baritone terminology",
+    "chineseOriginalDescriptions": "translated from BaritoneSettings.loadDescriptions()",
+    "supplementalDescriptions": "translated from Baritone Settings.java Javadoc (upstream 1.19.4/master) and fork behaviour in baritone-meteor-26.3.jar; only for fields absent from Meteor's English map"
+  },
+  "hookPoints": [
+    {
+      "target": "meteordevelopment.meteorclient.pathing.BaritoneSettings",
+      "member": "<init>()V",
+      "type": "@Inject RETURN",
+      "purpose": "after createWrappers(): replace Setting.title/description for wrapped Baritone settings; never changes Setting.name"
+    },
+    {
+      "target": "meteordevelopment.meteorclient.gui.DefaultSettingsWidgetFactory",
+      "member": "create(GuiTheme, Settings, String)WWidget",
+      "type": "@Inject HEAD + RETURN",
+      "purpose": "scope flag only: mark Baritone settings building active in HEAD, clear on RETURN (also reset on next HEAD); no field mutation"
+    },
+    {
+      "target": "meteordevelopment.meteorclient.gui.DefaultSettingsWidgetFactory",
+      "member": "group(WVerticalList, SettingGroup, String, List)V",
+      "type": "@ModifyArg index 0 on GuiTheme.section(String, boolean)",
+      "purpose": "replace only the section title string passed to the theme while creating the Baritone window; SettingGroup.name (config key) is never written"
+    },
+    {
+      "target": "meteordevelopment.meteorclient.pathing.BaritonePathManager",
+      "member": "getName()String",
+      "type": "@Inject HEAD (cancellable)",
+      "purpose": "window/tab title only"
+    },
+    {
+      "target": "meteordevelopment.meteorclient.settings.Setting",
+      "member": "title, description fields",
+      "type": "accessor mixin @Mutable @Accessor",
+      "purpose": "write display-only final fields (names unique to this addon: baritonezh$...)"
+    }
+  ],
+  "coexistence": {
+    "mixinsPackage": "dev.baritonezhcn.mixin",
+    "mixinConfigPriority": 1300,
+    "usesRedirectOnExistingCallSites": false,
+    "knownCoexistingLocalizers": [
+      "wurst-meteor-zh-cn 0.2.06-zh.1+mc26.3 (priority 1100; Redirect on WDropdown/Enum.toString; its own accessors and create HEAD/RETURN injects)",
+      "meteorx-zh-cn 1.0.0-zh.1+26.3 (priority 1200; ModifyArg on dropdown text; its own accessors and create HEAD/RETURN injects)",
+      "Meteor-I18n-Support 26.3 (priority default; SettingMixin shadows title/description for its own addon translation)"
+    ],
+    "expectedInteraction": "own tracked settings only; no shared state; Setting accessors use distinct method names; create() HEAD/RETURN injectors are additive; group display text uses a private ThreadLocal scope and @ModifyArg, so other settings groups (e.g. Meteor's other 'Colors' groups) are not touched"
+  },
+  "runtimeStatus": "Not launched by this subagent (root agent performs in-game acceptance). Static checks: compile, JAR structure, target member signatures via javap.",
+  "artifact": {
+    "path": "E:\\DEEPSEEK\\meteorx-nano-zh\\dist\\baritone-zh-cn-1.0.0-zh.1+26.3.jar",
+    "sha256": "91caeb9043ca612ce594a3a6c8c2e64579536ae567e183272124c137038b3a53",
+    "jarSize": 23788,
+    "entries": 11,
+    "classes": 6,
+    "classMajorVersion": 69,
+    "translationEntries": {
+      "titles": 248,
+      "originalDescriptions": 196,
+      "supplementalDescriptions": 49,
+      "groups": 7
+    },
+    "zipStructure": "ok",
+    "mixinTargetsVerifiedWithJavap": true
+  }
+}
